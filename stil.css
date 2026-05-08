@@ -5,7 +5,12 @@
 }
 
 html {
-    scroll-behavior: smooth; /* Sayfa içi geçişleri yumuşatır */
+    scroll-behavior: smooth;
+}
+
+/* Sayfa içi linklere tıklandığında navbar'ın başlığı kapatmasını önler */
+:target {
+    scroll-margin-top: 100px;
 }
 
 body {
@@ -32,7 +37,8 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1rem 5%;
+    padding: 0 5%;
+    height: 80px; /* Sabit yükseklik verildi */
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -56,11 +62,27 @@ body {
     color: #3498db;
 }
 
+/* Checkbox'ı Gizle */
+#check {
+    display: none;
+}
+
+/* Hamburger İkonu */
+.checkbtn {
+    font-size: 30px;
+    color: white;
+    cursor: pointer;
+    display: none; /* Masaüstünde gizli */
+    z-index: 1100; /* Menünün üstünde kalması için */
+}
+
+/* --- HERO SECTION --- */
 .hero {
     background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(44, 62, 80, 0.85)), 
                 url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1350&q=80');
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
     height: 70vh;
     display: flex;
     justify-content: center;
@@ -109,6 +131,7 @@ body {
     transform: translateX(-50%);
 }
 
+/* --- KARTLAR --- */
 .card-grid {
     display: flex;
     gap: 25px;
@@ -131,11 +154,7 @@ body {
     transform: translateY(-10px);
 }
 
-.card-icon {
-    font-size: 3rem;
-    margin-bottom: 15px;
-}
-
+/* --- DGS BÖLÜMÜ --- */
 .dgs-box {
     background: #fff;
     border: 2px dashed #3498db;
@@ -172,7 +191,7 @@ body {
     font-weight: 600;
 }
 
-
+/* --- KARİYER --- */
 .career-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -185,8 +204,55 @@ body {
     border-left: 6px solid #2c3e50;
     font-weight: 500;
     box-shadow: 2px 2px 10px rgba(0,0,0,0.05);
+    transition: 0.3s;
 }
 
+.career-item:hover {
+    background-color: #f0faff;
+    border-left-color: #3498db;
+}
+
+/* --- MOBIL UYUMLULUK --- */
+@media (max-width: 768px) {
+    .checkbtn {
+        display: block;
+    }
+
+    .navbar ul {
+        position: fixed;
+        width: 100%;
+        height: 100vh;
+        background: #2c3e50;
+        top: 80px; /* Navbar yüksekliği ile uyumlu */
+        left: -100%;
+        text-align: center;
+        transition: all .5s;
+        flex-direction: column;
+        z-index: 1000;
+    }
+
+    .navbar ul li {
+        display: block;
+        margin: 30px 0;
+    }
+
+    #check:checked ~ ul {
+        left: 0;
+    }
+
+    .dgs-box {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .dgs-list {
+        grid-template-columns: 1fr; /* Mobilde liste tek sütun */
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+}
 
 footer {
     background: #2c3e50;
